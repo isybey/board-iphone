@@ -1,0 +1,14 @@
+{
+  "name": "Board",
+  "short_name": "Board",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "board.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

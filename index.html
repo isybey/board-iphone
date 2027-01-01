@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- La pagina parla solo con sé stessa e con GitHub, ed esegue solo i suoi file. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Board</title>
+<link rel="icon" href="board.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Board">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101318">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="testa">
+    <div>
+      <div class="saluto">ciao bro :)</div>
+      <h1 class="data" id="data">—</h1>
+    </div>
+    <div class="orologio" aria-label="Ora attuale"><span id="ore">--:--</span><span class="sec" id="sec">--</span></div>
+  </header>
+
+  <main>
+    <section class="box" style="--c:var(--mint)">
+      <header class="box-testa">
+        <span class="box-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.8 1.8L9 5M4 12.5l1.8 1.8L9 11M4 18.5l1.8 1.8L9 17M12.5 7h7.5M12.5 13h7.5M12.5 19h7.5"/></svg></span>
+        <h2>To do</h2>
+        <span class="conta" id="todo-conta">0/0</span>
+      </header>
+      <div class="barra"><span id="todo-barra"></span></div>
+      <form class="todo-nuovo" id="todo-form" autocomplete="off">
+        <input id="todo-input" placeholder="Cosa devi fare oggi?" maxlength="200" aria-label="Nuova cosa da fare" enterkeyhint="done">
+        <span class="btn data-btn" id="todo-data-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span id="todo-data-testo"></span><input type="date" class="data-sopra" id="todo-data" aria-label="Data della nuova voce"></span>
+        <button class="btn primary piu" type="submit" aria-label="Aggiungi">+</button>
+      </form>
+      <ul class="todo-lista" id="todo-lista"></ul>
+      <p class="vuoto" id="todo-vuoto" hidden>Niente in lista. Scrivi qui sopra e tocca +.</p>
+      <p class="nota">Tocca una voce per modificarla, la data per cambiarla.</p>
+    </section>
+
+    <section class="box" style="--c:var(--yellow)">
+      <header class="box-testa">
+        <span class="box-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a1 1 0 011 1V14l-6 6H5a1 1 0 01-1-1V5.5a1 1 0 011-1zM20 14h-5a1 1 0 00-1 1v5M8 9h8M8 12.5h5"/></svg></span>
+        <h2>Memo</h2>
+        <span class="conta" id="memo-conta">0</span>
+        <button class="tondo" type="button" id="memo-nuovo" aria-label="Aggiungi un post-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+      </header>
+      <div class="memo-griglia" id="memo-griglia"></div>
+      <p class="vuoto" id="memo-vuoto" hidden>Nessun memo. Tocca + per attaccare un post-it.</p>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <span id="stato-sincronia" role="status"></span>
+    <button type="button" id="apri-collegamento">Collega al PC</button>
+    <button type="button" id="ricomincia">Ricomincia</button>
+  </footer>
+</div>
+
+<dialog id="collegamento">
+  <form id="modulo-collegamento" style="--c:var(--mint)">
+    <h3>Collegamento</h3>
+    <p id="collegamento-testo"></p>
+    <input type="password" id="chiave" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chiave di GitHub">
+    <button type="button" class="btn largo" id="sincronizza-ora">Sincronizza ora</button>
+    <button type="button" class="btn largo danger" id="scollega">Scollega questo telefono</button>
+    <p class="errore" id="collegamento-errore" role="alert" hidden></p>
+    <div class="dialog-piede">
+      <button type="button" class="btn" id="chiudi-collegamento">Chiudi</button>
+      <button type="submit" class="btn primary" id="collega-ora">Collega</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-testo"></span><button type="button" id="toast-annulla" hidden>Annulla</button></div>
+
+<script src="nucleo.js"></script>
+<script src="dati-finti.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

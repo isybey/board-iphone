@@ -1,0 +1,115 @@
+/* Board per iPhone: stessi colori e riquadri della Board sul PC (Board/src/stile.css), misure da dito. */
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url('inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url('inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url('jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+:root{
+  color-scheme:dark;
+  --bg:#101318;--surface:#161a21;--surface2:#1d222b;--surface3:#242a35;--line:#262c37;--line2:#323a48;
+  --text:#e8ebf1;--muted:#8a93a3;--dim:#737c8d;
+  --orange:#ffb38a;--mint:#8fe3c8;--yellow:#ffe08a;--c:var(--orange);
+  --font:'Inter',-apple-system,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font:400 16px/1.45 var(--font);-webkit-font-smoothing:antialiased;touch-action:manipulation}
+body:has(dialog[open]){overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;min-height:100dvh;
+  padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+
+.testa{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;padding:0 2px}
+.testa>div:first-child{min-width:0}
+.saluto{color:var(--muted);font-size:14px}
+.data{margin:2px 0 0;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.data::first-letter{text-transform:uppercase}
+.orologio{flex-shrink:0;display:flex;align-items:baseline;gap:5px;padding:11px 14px;border-radius:15px;background:var(--surface);border:1px solid var(--line);
+  font:500 30px/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.orologio .sec{font-size:14px;color:var(--orange)}
+
+main{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--surface);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:18px;padding:15px 14px 16px;display:flex;flex-direction:column;gap:13px;min-width:0}
+.box-testa{display:flex;align-items:center;gap:10px}
+.box-testa h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.box-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.conta{margin-left:auto;font:500 12px/1.4 var(--mono);color:var(--muted);padding:3px 9px;border-radius:99px;background:var(--surface2)}
+.tondo{width:44px;height:44px;margin:-6px -4px -6px 0;border:0;background:none;color:var(--c);display:grid;place-items:center;padding:0}
+.tondo svg{width:32px;height:32px;padding:7px;border-radius:9px;background:var(--surface2);border:1px solid var(--line2);stroke-width:2.6}
+
+.btn{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line2);background:var(--surface2);font-size:15px;white-space:nowrap}
+.btn:active{filter:brightness(1.2)}
+.btn.primary{background:var(--c);border-color:var(--c);color:#12201b;font-weight:600}
+.btn.danger{color:#ff9a9a}
+.btn:disabled{opacity:.5}
+/* Mai sotto i 16px: con un carattere più piccolo iOS ingrandisce la pagina quando si scrive. */
+input:not([type=checkbox]):not([type=date]){width:100%;min-width:0;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:0 13px;outline:none;-webkit-appearance:none;appearance:none}
+input:not([type=checkbox]):focus{border-color:var(--c)}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+.barra{height:5px;border-radius:9px;background:var(--surface2);overflow:hidden;margin-top:-3px}
+.barra span{display:block;height:100%;width:0;background:var(--c);border-radius:9px;transition:width .35s ease}
+.todo-nuovo{display:flex;gap:8px}
+.todo-nuovo>input{flex:1}
+.piu{width:46px;padding:0;font-size:22px;line-height:1;flex-shrink:0}
+/* Il campo data vero sta sopra il pulsante, trasparente: un tocco apre il calendario di iOS. */
+.data-btn,.data-voce{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.data-btn{gap:6px;padding:0 12px;min-width:46px;color:var(--muted);font-size:13px}
+.data-btn.attiva{color:var(--c);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+#todo-data-testo:empty{display:none}
+.data-sopra{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.data-sopra::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.data-btn:focus-within,.data-voce:focus-within span{outline:2px solid var(--c);outline-offset:1px}
+
+.todo-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.todo-lista:empty{display:none}
+.todo{display:flex;align-items:center;min-height:50px;border-radius:12px;background:var(--surface2)}
+.check{display:grid;place-items:center;width:44px;height:50px;flex-shrink:0;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border-radius:8px;border:2px solid #465064;display:grid;place-items:center;transition:background .15s}
+.check input:checked{background:var(--c);border-color:var(--c)}
+.check input:checked::after{content:"";width:6px;height:12px;border:solid #12201b;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.todo-testo{flex:1;min-width:0;padding:12px 4px 12px 0;overflow-wrap:anywhere;font-size:15.5px;line-height:1.35;text-align:left;background:none;border:0}
+.todo-testo input{min-height:36px!important;padding:0 9px!important;border-radius:8px!important}
+.fatto .todo-testo{color:var(--dim);text-decoration:line-through}
+.data-voce{min-width:40px;height:50px;padding:0 3px;color:var(--dim)}
+.data-voce span{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--surface3);color:var(--muted);white-space:nowrap}
+.data-voce.oggi span{color:var(--mint);background:rgba(143,227,200,.12)}
+.data-voce.scaduta span{color:var(--orange);background:rgba(255,179,138,.13)}
+.fatto .data-voce{opacity:.5}
+.ieri{flex-shrink:0;font-size:11.5px;color:var(--orange);background:rgba(255,179,138,.1);padding:2px 7px;border-radius:99px}
+.via{width:40px;height:50px;flex-shrink:0;border:0;background:none;color:var(--dim);font-size:21px;line-height:1;padding:0}
+.vuoto{margin:0;color:var(--muted);font-size:14px;text-align:center;padding:18px 8px;border:1px dashed var(--line2);border-radius:12px}
+.nota{margin:0;color:var(--dim);font-size:12.5px}
+
+.memo-griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:start;padding-top:6px}
+.memo-griglia:empty{display:none}
+.postit{--p:#ffe08a;position:relative;background:var(--p);color:#1f1b16;border-radius:3px 3px 16px 3px;padding:15px 12px 0;min-height:128px;display:flex;flex-direction:column;
+  box-shadow:0 12px 20px -14px rgba(0,0,0,.8);transform:rotate(-.8deg);transition:background .2s}
+.postit:nth-child(3n+2){transform:rotate(.7deg)}
+.postit:nth-child(3n){transform:rotate(-.3deg)}
+.postit:focus-within{transform:none}
+.postit::before{content:'';position:absolute;top:-6px;left:50%;width:44px;height:13px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.34);border-radius:2px}
+.postit textarea{flex:1 0 auto;min-height:66px;width:100%;background:none;border:0;outline:none;resize:none;padding:0;font-size:16px;line-height:1.35;overflow:hidden;border-radius:0}
+.postit textarea::placeholder{color:rgba(31,27,22,.55)}
+.postit-piede{display:flex;justify-content:space-between;margin:0 -12px}
+.postit-piede button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;font-size:21px;line-height:1;color:rgba(31,27,22,.65)}
+.postit-piede i{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(31,27,22,.45)}
+
+.piede{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;margin-top:auto;padding-top:10px;color:var(--muted);font-size:12.5px;text-align:center}
+.piede button{min-height:44px;padding:0 8px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+dialog{width:min(420px,calc(100vw - 32px));max-height:none;padding:0;border:1px solid var(--line2);border-radius:18px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(5,7,10,.7)}
+dialog form{display:flex;flex-direction:column;gap:12px;padding:18px}
+dialog h3{margin:0;font-size:18px;font-weight:600}
+dialog p{margin:0;color:var(--muted);font-size:14px}
+dialog .errore{color:#ff9a9a}
+.largo{width:100%}
+.dialog-piede{display:flex;justify-content:flex-end;gap:8px}
+
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 28px);
+  padding:0 16px;min-height:46px;border-radius:13px;background:var(--surface3);border:1px solid var(--line2);font-size:14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.6)}
+.toast button{min-height:46px;margin-right:-10px;padding:0 12px;border:0;background:none;color:var(--mint);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
